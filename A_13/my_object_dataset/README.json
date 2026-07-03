@@ -1,0 +1,8 @@
+{
+  "dataset_name": "Synthetic Single Object Bottle Dataset for VAE Practice",
+  "num_images": 500,
+  "image_size": "128x128",
+  "channels": 3,
+  "use_case": "VAE assignment practice: reconstruction, random latent generation, BCE vs MSE comparison",
+  "note": "This is a generated practice dataset, not mobile-captured real photos."
+}

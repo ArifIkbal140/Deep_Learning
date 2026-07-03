@@ -1,0 +1,37 @@
+Task 2: Conditional GAN Long-Hair Face Generation Analysis
+
+Dataset and condition:
+- Dataset: CelebA aligned face images
+- Conditioning attribute: long hair
+- Exact Long_Hair column was not present in this CelebA CSV.
+- A proxy long-hair label was built from hair-related attributes: not Bald, not Receding_Hairline, not Wearing_Hat, and Wavy_Hair/Straight_Hair/Bangs.
+- Images used: 30000
+- Positive long-hair proxy labels: 16549
+- Negative labels: 13451
+- Epochs trained: 20
+- Batch size: 128
+- Mean pairwise pixel L1 diversity score: 0.254213
+
+Generated image quality:
+- The cGAN generated samples using label=1, meaning the generator was asked for long-hair-style faces.
+- Outputs should be compared with real_long_hair_reference.png and final_long_hair_generated_faces.png.
+- Because the label is a proxy, hair length is not perfectly supervised, but visible hair structure should be encouraged.
+- Visual inspection of final_long_hair_generated_faces.png shows a strong hair-related pattern: most generated faces have large dark/brown hair regions around the head.
+- The generated samples are face-like but blurry, with artifacts around hair boundaries, eyes, and cheeks.
+- Many samples look similar, which indicates partial mode collapse after conditioning.
+
+Comparison with Task 1 DCGAN:
+- DCGAN final generator loss: 2.4966
+- DCGAN final discriminator loss: 0.5536
+- DCGAN final discriminator accuracy: 0.8936
+- DCGAN learns an unconditional face distribution, so generated faces may mix short hair, long hair, male, female, and many other attributes randomly.
+- cGAN receives explicit label information, so generation can be guided toward the requested condition.
+- Conditioning improves controllability, but it can reduce diversity if the model overuses a narrow visual pattern for the condition.
+- In this run, the DCGAN output was more visually varied, while the cGAN output followed the long-hair condition more strongly but produced more repeated-looking faces.
+- The cGAN diversity score, 0.254213, is lower than the Task 1 DCGAN diversity score, 0.327330, supporting the visual observation that conditioning improved control but reduced diversity.
+
+Observed challenges:
+- GAN losses oscillate, so convergence is not smooth.
+- The discriminator may remain stronger than the generator.
+- Proxy labels introduce noise because CelebA does not provide an exact Long_Hair column here.
+- Generated images can remain blurry or show artifacts around hair boundaries.

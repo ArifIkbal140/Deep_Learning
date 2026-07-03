@@ -1,0 +1,35 @@
+Task 1: DCGAN Synthetic Face Generation Analysis
+
+Dataset and setup:
+- Dataset: CelebA aligned face images
+- Images used: 30000
+- Image size: 64x64 RGB
+- Epochs trained: 20
+- Batch size: 128
+- Latent noise dimension: 100
+
+Generated image quality:
+- The final generated samples show recognizable face-like structure.
+- Several outputs contain visible eyes, hair regions, skin tones, and frontal face layout.
+- The images are still blurry and some faces contain color bleeding or distorted facial parts.
+- This is expected for a basic DCGAN trained at 64x64 resolution without advanced stabilization methods.
+
+Diversity:
+- Mean pairwise pixel L1 diversity score: 0.327330
+- The generated grid contains different hair colors, face shapes, lighting conditions, and backgrounds.
+- The diversity is acceptable for a simple DCGAN, but some repeated visual patterns remain.
+
+Training behavior:
+- Generator loss started high at 4.3143 and ended at 2.4966.
+- Discriminator loss stayed between about 0.40 and 0.59 for most epochs.
+- Discriminator accuracy stayed high, around 0.88 to 0.92, meaning the discriminator often remained stronger than the generator.
+
+Observed challenges:
+- Unstable convergence: generator and discriminator losses oscillated across epochs instead of decreasing smoothly.
+- Partial mode collapse risk: some generated faces share similar frontal pose and background structure.
+- Poor image quality: generated faces are recognizable but blurry, with artifacts around eyes, hair, and face boundaries.
+
+Conclusion:
+The DCGAN successfully learned the broad structure of CelebA faces and generated synthetic face images.
+However, output quality is limited by the basic DCGAN architecture, CPU-only training constraints, and the difficulty of GAN optimization.
+More epochs, GPU training, spectral normalization, Wasserstein loss, or StyleGAN-like architecture would improve realism.

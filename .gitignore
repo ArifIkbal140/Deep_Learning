@@ -1,0 +1,17 @@
+.agents/
+.ipython/
+.jupyter/
+.keras/
+
+__pycache__/
+*.py[cod]
+*.log
+
+# Large local datasets and generated model checkpoints
+A_12/archive (2)/
+*.h5
+*.keras
+*.pth
+
+# Notebook runtime noise
+.ipynb_checkpoints/

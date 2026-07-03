@@ -1,0 +1,12 @@
+dataset_type,class_name,image_count
+face,Arif,4
+face,black,3
+face,hijab,4
+face,mahfuj,3
+face,pink,5
+face,sujon,5
+flower,lily,5
+flower,rose,5
+flower,sunflower,5
+flower,waterlily,5
+flower,whiterose,5

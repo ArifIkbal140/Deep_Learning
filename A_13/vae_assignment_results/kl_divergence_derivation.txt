@@ -1,0 +1,30 @@
+
+Mathematical Derivation of KL Divergence in VAE
+
+In Variational Autoencoder, the encoder approximates the posterior distribution:
+
+q(z|x) = N(mu, sigma^2)
+
+The prior distribution is usually selected as:
+
+p(z) = N(0, I)
+
+The KL divergence between q(z|x) and p(z) is:
+
+KL(q(z|x) || p(z))
+
+For a Gaussian latent variable, the KL divergence becomes:
+
+KL(q(z|x) || p(z)) = 0.5 * sum(mu^2 + sigma^2 - log(sigma^2) - 1)
+
+In implementation, we usually use logvar = log(sigma^2).
+
+Therefore:
+
+KL = -0.5 * sum(1 + logvar - mu^2 - exp(logvar))
+
+Interpretation:
+The KL divergence term regularizes the latent space. It forces the learned latent distribution
+q(z|x) to stay close to the standard normal distribution N(0, I). This makes the latent space
+smooth and continuous, which helps the decoder generate meaningful new images from randomly
+sampled latent vectors.
